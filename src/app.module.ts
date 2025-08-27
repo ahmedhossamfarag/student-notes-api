@@ -9,6 +9,9 @@ import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { join } from 'path';
 import { ProfilesModule } from './profiles/profiles.module';
+import { CoursesModule } from './courses/courses.module';
+import { LessonsModule } from './lessons/lessons.module';
+import { NotesModule } from './notes/notes.module';
 
 @Module({
   imports: [
@@ -48,6 +51,9 @@ import { ProfilesModule } from './profiles/profiles.module';
     }),
     UsersModule,
     ProfilesModule,
+    CoursesModule,
+    LessonsModule,
+    NotesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

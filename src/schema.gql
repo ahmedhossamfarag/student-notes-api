@@ -22,9 +22,38 @@ type Profile {
   school: String!
 }
 
+type Note {
+  id: Int!
+  content: String!
+  lesson: Lesson!
+}
+
+type Lesson {
+  id: Int!
+  name: String!
+  description: String!
+  user: User!
+  course: Course!
+  notes: [Note!]!
+}
+
+type Course {
+  id: Int!
+  name: String!
+  description: String!
+  user: User!
+  lessons: [Lesson!]!
+}
+
 type Query {
   signIn(singInInput: SignInInput!): Auth!
   profile: Profile!
+  courses: [Course!]!
+  course(id: Int!): Course!
+  lessons(courseId: Int!): [Lesson!]!
+  lesson(id: Int!): Lesson!
+  notes(lessonId: Int!): [Note!]!
+  note(id: Int!): Note!
 }
 
 input SignInInput {
@@ -37,6 +66,15 @@ type Mutation {
   verifyOTP(verifyOTPInput: VerifyOTPInput!): Auth!
   createProfile(createProfileInput: CreateProfileInput!): Profile!
   updateProfile(updateProfileInput: UpdateProfileInput!): Profile!
+  createCourse(createCourseInput: CreateCourseInput!): Course!
+  updateCourse(updateCourseInput: UpdateCourseInput!): Course!
+  removeCourse(id: Int!): Course!
+  createLesson(courseId: Int!, createLessonInput: CreateLessonInput!): Lesson!
+  updateLesson(updateLessonInput: UpdateLessonInput!): Lesson!
+  removeLesson(id: Int!): Lesson!
+  createNote(lessonId: Int!, createNoteInput: CreateNoteInput!): Note!
+  updateNote(updateNoteInput: UpdateNoteInput!): Note!
+  removeNote(id: Int!): Note!
 }
 
 input CreateUserInput {
@@ -60,4 +98,35 @@ input UpdateProfileInput {
   acadamicYear: Int
   fullname: String
   school: String
+}
+
+input CreateCourseInput {
+  name: String!
+  description: String!
+}
+
+input UpdateCourseInput {
+  name: String
+  description: String
+  id: Int!
+}
+
+input CreateLessonInput {
+  name: String!
+  description: String!
+}
+
+input UpdateLessonInput {
+  name: String
+  description: String
+  id: Int!
+}
+
+input CreateNoteInput {
+  content: String!
+}
+
+input UpdateNoteInput {
+  content: String
+  id: Int!
 }

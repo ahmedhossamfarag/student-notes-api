@@ -11,7 +11,7 @@ export class AuthService {
 
   async getToken(user: User) {
     const payload = { sub: user.id, email: user.email };
-    return await this.jwtService.signAsync(payload, {secret: this.secrtet});
+    return await this.jwtService.signAsync(payload, {secret: this.secrtet, expiresIn: '1d'});
   }
 
   async virifyToken(token: string) {
