@@ -19,10 +19,6 @@ export class Lesson {
   @Field()
   description: string
 
-  @ManyToOne(type => User)
-  @Field(type => User)
-  user: User;
-
   @ManyToOne(type => Course, course => course.lessons)
   @Field(type => Course)
   course: Course;

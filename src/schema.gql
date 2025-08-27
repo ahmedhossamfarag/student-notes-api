@@ -32,7 +32,6 @@ type Lesson {
   id: Int!
   name: String!
   description: String!
-  user: User!
   course: Course!
   notes: [Note!]!
 }
@@ -42,6 +41,7 @@ type Course {
   name: String!
   description: String!
   user: User!
+  userId: Int!
   lessons: [Lesson!]!
 }
 
