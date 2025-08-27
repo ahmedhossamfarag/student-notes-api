@@ -1,0 +1,33 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Auth {
+  emailVerified: Boolean!
+  accessToken: String
+}
+
+type Query {
+  signIn(singInInput: SignInInput!): Auth!
+}
+
+input SignInInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  createUser(createUserInput: CreateUserInput!): Auth!
+  verifyOTP(verifyOTPInput: VerifyOTPInput!): Auth!
+}
+
+input CreateUserInput {
+  email: String!
+  password: String!
+  confirmPassword: String!
+}
+
+input VerifyOTPInput {
+  email: String!
+  otp: String!
+}
