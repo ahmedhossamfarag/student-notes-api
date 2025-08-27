@@ -7,8 +7,24 @@ type Auth {
   accessToken: String
 }
 
+type User {
+  email: String!
+  id: Float!
+  password: String!
+  emailVerified: Boolean!
+}
+
+type Profile {
+  acadamicYear: Int!
+  user: User!
+  id: String!
+  fullname: String!
+  school: String!
+}
+
 type Query {
   signIn(singInInput: SignInInput!): Auth!
+  profile: Profile!
 }
 
 input SignInInput {
@@ -19,6 +35,8 @@ input SignInInput {
 type Mutation {
   createUser(createUserInput: CreateUserInput!): Auth!
   verifyOTP(verifyOTPInput: VerifyOTPInput!): Auth!
+  createProfile(createProfileInput: CreateProfileInput!): Profile!
+  updateProfile(updateProfileInput: UpdateProfileInput!): Profile!
 }
 
 input CreateUserInput {
@@ -30,4 +48,16 @@ input CreateUserInput {
 input VerifyOTPInput {
   email: String!
   otp: String!
+}
+
+input CreateProfileInput {
+  acadamicYear: Int!
+  fullname: String!
+  school: String!
+}
+
+input UpdateProfileInput {
+  acadamicYear: Int
+  fullname: String
+  school: String
 }

@@ -13,7 +13,7 @@ export class AuthGuard implements CanActivate {
     context: ExecutionContext,
   ) {
     const ctx = GqlExecutionContext.create(context);
-    const request: Request = ctx.switchToHttp().getRequest();
+    const request: Request = ctx.getContext().req;
     const token = this.extractTokenFromHeader(request);
     if (!token) {
       throw new UnauthorizedException();

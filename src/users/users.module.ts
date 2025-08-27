@@ -20,6 +20,7 @@ import { OTPService } from './services/otp.service';
       signOptions: { expiresIn: '60s' },
     }),
   ],
+  exports: [UsersService, AuthService, HashingService, MailingService, OTPService, AuthGuard],
   providers: [UsersResolver, UsersService, AuthService, HashingService, MailingService, OTPService, AuthGuard],
 })
 export class UsersModule { }

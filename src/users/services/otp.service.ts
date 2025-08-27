@@ -26,7 +26,6 @@ export class OTPService {
   }
   async verifyOTP(oTP: string, email: string) {
     const oTPRecord = await this.oTPRepository.findOne({ where: { email }, order: { createdAt: 'DESC' } });
-    console.log(oTPRecord);
     if (!oTPRecord) {
       return false;
     }
@@ -36,7 +35,6 @@ export class OTPService {
       await this.oTPRepository.delete({email});
       return false;
     }
-    console.log(await this.hashingService.testPassword(oTP, oTPRecord.otp))
     if (await this.hashingService.testPassword(oTP, oTPRecord.otp)) {
       await this.oTPRepository.delete({email});
       return true;
